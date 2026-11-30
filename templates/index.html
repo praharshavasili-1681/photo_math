@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MathSolve AI helps you solve mathematical problems with clear, step-by-step explanations.">
+  <title>MathSolve AI — Understand every step</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">∑</span><span>MathSolve<span class="brand-ai"> AI</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="solver"><span>⌕</span> Math solver</button>
+      <button class="nav-item" data-view="history"><span>◷</span> My history</button>
+      <div class="sidebar-bottom">
+        <div class="side-label">YOUR ACCOUNT</div>
+        <div class="account-card">
+          <div class="avatar">M</div>
+          <div class="account-copy"><strong id="account-name">Guest student</strong><small id="account-status">Local session</small></div>
+          <button class="icon-button" id="account-button" aria-label="Account">•••</button>
+        </div>
+        <div class="side-actions">
+          <button class="text-button" id="login-open">Sign in</button>
+          <button class="text-button muted" id="signup-open">Create account</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">YOUR PERSONAL MATH COMPANION</div><h1 id="page-title">Let's solve something.</h1></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="status-text">Solver ready</span><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">◐</button></div>
+      </header>
+
+      <section id="solver-view" class="view">
+        <div class="welcome-strip"><div><span class="welcome-kicker">LEARN BY UNDERSTANDING</span><h2>Every problem has a path.<br><em>Let's find yours.</em></h2><p>Enter a problem and get a clear solution, one step at a time.</p></div><div class="hero-symbol">∫<span>＋</span></div></div>
+
+        <div class="workspace-grid">
+          <section class="panel input-panel">
+            <div class="panel-heading"><div><span class="section-kicker">STEP 01</span><h3>Enter your problem</h3></div><span class="panel-icon">⌘</span></div>
+            <label class="field-label" for="operation">WHAT WOULD YOU LIKE TO DO?</label>
+            <select id="operation" class="select-field">
+              <option value="solve">Solve equation / expression</option>
+              <option value="simplify">Simplify</option>
+              <option value="factor">Factor</option>
+              <option value="expand">Expand</option>
+              <option value="differentiate">Differentiate</option>
+              <option value="integrate">Integrate</option>
+            </select>
+            <label class="field-label expression-label" for="expression">YOUR MATHEMATICAL QUESTION</label>
+            <div class="math-input-wrap"><textarea id="expression" rows="3" placeholder="e.g. 2*x + 5 = 15" spellcheck="false"></textarea><span class="input-hint">Use ^ for powers, * for multiplication</span></div>
+            <div class="examples"><span>Try:</span><button class="example-chip" data-example="2*x + 5 = 15">2x + 5 = 15</button><button class="example-chip" data-example="x^2 - 5*x + 6">x² − 5x + 6</button><button class="example-chip" data-example="sin(x) + x^2">sin(x) + x²</button></div>
+            <button class="solve-button" id="solve-button"><span>✦</span> Solve problem <span class="button-arrow">→</span></button>
+            <div class="privacy-note">Your work stays in this session unless you sign in and enable saved history.</div>
+          </section>
+
+          <section class="panel result-panel">
+            <div class="panel-heading"><div><span class="section-kicker">STEP 02</span><h3>Your solution</h3></div><span class="result-badge" id="result-status">WAITING</span></div>
+            <div id="empty-state" class="empty-state"><div class="empty-illustration"><span>∑</span><i>✧</i></div><h3>Your answer will appear here</h3><p>Enter a mathematical problem to see the result and explanation.</p></div>
+            <div id="result-content" class="result-content hidden">
+              <div class="answer-label">FINAL ANSWER</div><div id="answer" class="answer-text"></div>
+              <div class="steps-heading"><span>✧</span><strong>Step-by-step explanation</strong></div>
+              <ol id="steps-list" class="steps-list"></ol>
+              <button class="copy-button" id="copy-answer">Copy answer ↗</button>
+            </div>
+            <div id="error-message" class="error-message hidden"></div>
+          </section>
+        </div>
+
+        <div class="below-grid">
+          <div class="mini-card"><span class="mini-icon purple">⌁</span><div><strong>Understand, don't memorize</strong><p>Follow the reasoning behind each result.</p></div></div>
+          <div class="mini-card"><span class="mini-icon mint">✓</span><div><strong>Built for learning</strong><p>Practice expressions, equations and calculus.</p></div></div>
+          <div class="mini-card"><span class="mini-icon peach">↗</span><div><strong>Your progress</strong><p>Sign in to keep your solution history.</p></div></div>
+        </div>
+      </section>
+
+      <section id="history-view" class="view hidden">
+        <div class="history-intro"><span class="section-kicker">YOUR WORKSPACE</span><h2>Recent solutions</h2><p>Your saved questions are available after signing in with Supabase.</p></div>
+        <div id="history-list" class="history-list"><div class="history-empty">Sign in to view your saved mathematical problems.</div></div>
+        <button class="outline-button" id="history-refresh">Refresh history</button>
+      </section>
+
+      <footer class="footer"><span>MathSolve AI</span><span>Made for curious minds · Learn one step at a time</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="auth-modal">
+    <div class="auth-modal">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div class="modal-mark">∑</div><span class="section-kicker">YOUR MATH WORKSPACE</span><h2 id="auth-title">Welcome back</h2><p id="auth-description">Sign in to save and revisit your solutions.</p>
+      <form id="auth-form"><label class="field-label" for="auth-email">EMAIL ADDRESS</label><input id="auth-email" type="email" required placeholder="you@example.com"><label class="field-label" for="auth-password">PASSWORD</label><input id="auth-password" type="password" minlength="8" required placeholder="At least 8 characters"><button class="solve-button" id="auth-submit" type="submit">Sign in →</button></form>
+      <div class="auth-switch" id="auth-switch">New here? <button id="switch-auth">Create an account</button></div>
+      <div id="auth-message" class="auth-message"></div>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
